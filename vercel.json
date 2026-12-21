@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/state", "destination": "/api/index" },
+    { "source": "/api/signal", "destination": "/api/index" }
+  ]
+}
