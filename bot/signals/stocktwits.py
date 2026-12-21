@@ -77,7 +77,9 @@ class StockTwitsSignalSource(SignalSource):
                     author=(msg.get("user") or {}).get("username"),
                     url=msg.get("source", {}).get("url") if isinstance(msg.get("source"), dict) else None,
                 )
+                stable_id = f"sig_tw_{mid}"
                 if sig:
+                    sig.id = stable_id
                     sig.symbol = target
                     sig.timestamp = __import__("datetime").datetime.fromisoformat(
                         msg["created_at"].replace("Z", "+00:00")
@@ -92,6 +94,7 @@ class StockTwitsSignalSource(SignalSource):
                 elif sentiment:
                     # No price labels but a clear stance from a real trader.
                     out.append(Signal(
+                        id=stable_id,
                         symbol=target,
                         direction=Direction.LONG if sentiment == "Bullish" else Direction.SHORT,
                         raw_text=f"[{sentiment}] {body}",
