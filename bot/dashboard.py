@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import mimetypes
 import sys
 import threading
@@ -158,8 +159,8 @@ class DashboardServer:
 
 def dashboard_main(argv=None) -> None:
     parser = build_parser()
-    parser.add_argument("--port", type=int, default=8788, help="dashboard port (default 8788)")
-    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8788")), help="dashboard port (default $PORT or 8788)")
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
     parser.add_argument("--with-bot", action="store_true", help="also run the trading loop")
     args = parser.parse_args(argv)
 
