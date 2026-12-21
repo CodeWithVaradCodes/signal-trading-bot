@@ -222,36 +222,10 @@
     }
   }
 
-  // ---- signal push --------------------------------------------------------
-  $("signalForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const input = $("signalInput");
-    const text = input.value.trim();
-    if (!text) return;
-    const msg = $("formMsg");
-    msg.className = "form-msg";
-    msg.textContent = "sending…";
-    try {
-      const res = await fetch("/api/signal", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, source: "dashboard" }),
-      });
-      const data = await res.json();
-      if (data.ok) {
-        msg.className = "form-msg ok";
-        msg.textContent = "Parsed & routed to engine: " + data.signal.symbol + " " + data.signal.direction;
-        input.value = "";
-      } else {
-        msg.className = "form-msg err";
-        msg.textContent = data.error || "Signal rejected";
-      }
-    } catch (err) {
-      msg.className = "form-msg err";
-      msg.textContent = "Request failed: " + err.message;
-    }
-    refresh();
-  });
+
+  }
+
+  // Manual signal testing removed (StockTwits-only auto mode).
 
   window.addEventListener("resize", () => { if (lastState) drawChart(lastState); });
   setInterval(() => {

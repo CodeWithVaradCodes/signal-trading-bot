@@ -43,7 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--config", default=None, help="path to config.json (default: ./config.json)")
     p.add_argument("--mode", choices=["paper", "live"], default=None, help="default: paper")
     p.add_argument("--source",
-                   default="stocktwits", help="default: stocktwits; comma-separated list to combine sources (e.g. stocktwits,technical)")
+                   default="stocktwits", help="signal source (default: stocktwits). BNBUSDT-only.")
     p.add_argument("--symbols", default=None, help="comma-separated universe, e.g. BTCUSDT,ETHUSDT")
     p.add_argument("--balance", type=float, default=None, help="starting simulated balance")
     p.add_argument("--risk", type=float, default=None, help="risk per trade in %% of equity")

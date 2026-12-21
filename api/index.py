@@ -20,9 +20,17 @@ def _engine():
     cfg = Config.load(None)
     cfg.symbols = ["BNBUSDT"]
     cfg.mode = "paper"
+    cfg.min_confidence = 0.0
+    cfg.cooldown_per_symbol_seconds = 0
+    cfg.signal_expiry_seconds = 86400
     cfg.state_file = "/tmp/state.json"
     cfg.crypto_universe_online = False
+    # Reset state on cold start? keep /tmp; but starting balance is 10k in config.
     engine = build_engine(cfg, reset_state=False)
+    # Ensure balance starts at 10k if state was fresh/empty
+    if engine.portfolio.starting_balance != 10000.0 and len(engine.portfolio.trades) == 0 and len(engine.portfolio.positions) == 0:
+        engine.portfolio.starting_balance = 10000.0
+        engine.portfolio.cash = 10000.0
     return cfg, engine
 
 
@@ -53,7 +61,16 @@ def app(environ, start_response):
         return [b""]
 
     try:
+        qs = parse_qs(environ.get('QUERY_STRING',''))
         cfg, engine = _engine()
+        if qs.get('reset',['0'])[0] == '1':
+            engine = build_engine(cfg, reset_state=True)
+            snap = engine.snapshot(cfg.symbols[:8])
+            snap["running"] = True
+            snap["mode"] = "paper"
+            snap["sources"] = ["stocktwits"]
+            engine.persist()
+            return _json(start_response, "200 OK", snap)
 
         if path.endswith("/signal") and method == "POST":
             length = int(environ.get("CONTENT_LENGTH") or 0)

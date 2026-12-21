@@ -9,10 +9,10 @@
   "max_exposure_pct": 100.0,
   "fee_pct": 0.04,
   "slippage_pct": 0.02,
-  "min_confidence": 0.5,
+  "min_confidence": 0.0,
   "poll_seconds": 30,
   "signal_expiry_seconds": 86400,
-  "cooldown_per_symbol_seconds": 300,
+  "cooldown_per_symbol_seconds": 0,
   "symbols": [
     "BNBUSDT"
   ],
