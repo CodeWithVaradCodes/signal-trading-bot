@@ -223,8 +223,6 @@
   }
 
 
-  }
-
   // Manual signal testing removed (StockTwits-only auto mode).
 
   window.addEventListener("resize", () => { if (lastState) drawChart(lastState); });

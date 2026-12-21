@@ -1,24 +1,24 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SignalBot â€” Paper Trading Dashboard</title>
+  <title>SignalBot - Paper Trading Dashboard</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">â—ˆ</div>
+        <div class="brand-mark">SB</div>
         <div>
           <div class="brand-name">SIGNALBOT</div>
-          <div class="brand-sub">signal-driven paper trading Â· live market data</div>
+          <div class="brand-sub">signal-driven paper trading - live market data</div>
         </div>
       </div>
       <div class="top-status">
         <span class="badge badge-paper" id="modeBadge">PAPER</span>
-        <span class="status" id="statusPill"><span class="dot"></span><span id="statusText">connectingâ€¦</span></span>
+        <span class="status" id="statusPill"><span class="dot"></span><span id="statusText">connecting...</span></span>
         <div class="clock" id="clock">--:--:-- UTC</div>
       </div>
     </header>
@@ -27,16 +27,16 @@
 
     <main>
       <section class="kpis" id="kpis">
-        <article class="kpi"><div class="kpi-label">EQUITY</div><div class="kpi-value" id="kpiEquity">â€”</div><div class="kpi-foot" id="kpiEquityFoot">starting â€”</div></article>
-        <article class="kpi"><div class="kpi-label">TOTAL RETURN</div><div class="kpi-value" id="kpiReturn">â€”</div><div class="kpi-foot" id="kpiReturnFoot">since start</div></article>
-        <article class="kpi"><div class="kpi-label">OPEN POSITIONS</div><div class="kpi-value" id="kpiOpen">â€”</div><div class="kpi-foot" id="kpiOpenFoot">unrealized â€”</div></article>
-        <article class="kpi"><div class="kpi-label">WIN RATE</div><div class="kpi-value" id="kpiWin">â€”</div><div class="kpi-foot" id="kpiWinFoot">0 wins / 0 losses</div></article>
-        <article class="kpi"><div class="kpi-label">CLOSED TRADES</div><div class="kpi-value" id="kpiTrades">â€”</div><div class="kpi-foot" id="kpiTradesFoot">fees â€”</div></article>
+        <article class="kpi"><div class="kpi-label">EQUITY</div><div class="kpi-value" id="kpiEquity">-</div><div class="kpi-foot" id="kpiEquityFoot">starting -</div></article>
+        <article class="kpi"><div class="kpi-label">TOTAL RETURN</div><div class="kpi-value" id="kpiReturn">-</div><div class="kpi-foot" id="kpiReturnFoot">since start</div></article>
+        <article class="kpi"><div class="kpi-label">OPEN POSITIONS</div><div class="kpi-value" id="kpiOpen">-</div><div class="kpi-foot" id="kpiOpenFoot">unrealized -</div></article>
+        <article class="kpi"><div class="kpi-label">WIN RATE</div><div class="kpi-value" id="kpiWin">-</div><div class="kpi-foot" id="kpiWinFoot">0 wins / 0 losses</div></article>
+        <article class="kpi"><div class="kpi-label">CLOSED TRADES</div><div class="kpi-value" id="kpiTrades">-</div><div class="kpi-foot" id="kpiTradesFoot">fees -</div></article>
       </section>
 
       <div class="grid">
         <section class="panel chart-panel">
-          <header class="panel-head"><h2>Equity curve</h2><span class="muted" id="curveMeta">waiting for dataâ€¦</span></header>
+          <header class="panel-head"><h2>Equity curve</h2><span class="muted" id="curveMeta">waiting for data...</span></header>
           <div class="chart-wrap"><canvas id="equityChart"></canvas></div>
         </section>
 
@@ -68,11 +68,11 @@
     </main>
 
     <footer>
-      <span>Paper simulation only â€” no orders reach an exchange.</span>
-      <span id="footerStats">â€”</span>
+      <span>Paper simulation only - no orders reach an exchange.</span>
+      <span id="footerStats">-</span>
     </footer>
   </div>
   <script src="/app.js"></script>
 </body>
 </html>
-
+
