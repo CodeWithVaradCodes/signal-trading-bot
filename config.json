@@ -1,0 +1,28 @@
+{
+  "mode": "paper",
+  "starting_balance": 10000.0,
+  "quote_asset": "USDT",
+  "risk_per_trade_pct": 1.0,
+  "default_stop_pct": 2.0,
+  "default_take_profit_pct": 4.0,
+  "max_open_positions": 5,
+  "max_exposure_pct": 100.0,
+  "fee_pct": 0.04,
+  "slippage_pct": 0.02,
+  "min_confidence": 0.5,
+  "poll_seconds": 30,
+  "signal_expiry_seconds": 86400,
+  "cooldown_per_symbol_seconds": 300,
+  "symbols": [
+    "BNBUSDT"
+  ],
+  "blacklist": [],
+  "state_file": "data/state.json",
+  "signal_file": "data/signals.jsonl",
+  "x_query": "(BTC OR ETH OR SOL OR XRP OR DOGE) (long OR short OR buy OR sell) -is:retweet lang:en",
+  "webhook_port": 8787,
+  "log_level": "INFO",
+  "live": {
+    "allow_live_trading": false
+  }
+}

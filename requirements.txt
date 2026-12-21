@@ -1,0 +1,5 @@
+# Core (required) — market data + X.com API + webhook all work with requests
+requests>=2.31.0
+
+# Everything else is Python standard library. No exchange SDK is required for
+# paper trading or for live public market data.
